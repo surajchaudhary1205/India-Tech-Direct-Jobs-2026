@@ -1,0 +1,11 @@
+{
+  "name": "india-tech-direct-jobs-2026",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "description": "Live direct-from-ATS India & Remote tech jobs synced from RoleCircuit",
+  "scripts": {
+    "update": "node scripts/update-readme.mjs"
+  },
+  "license": "MIT"
+}

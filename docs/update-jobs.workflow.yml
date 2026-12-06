@@ -1,0 +1,31 @@
+name: Update India Direct-ATS Jobs README
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-readme:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Regenerate README from live RoleCircuit Direct-ATS API
+        run: node scripts/update-readme.mjs
+      - name: Commit updated README if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: sync live direct-ATS tech jobs ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+            git push
+          else
+            echo "No README changes."
+          fi
